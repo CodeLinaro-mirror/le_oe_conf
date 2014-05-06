@@ -127,13 +127,13 @@ buildboth8610() {
 build8226() {
   export MACHINE=msm8226
   setmakeoptions
-  cdbitbake msm-x11-image
+  cdbitbake msm-image
 }
 
 buildperf8226() {
   export MACHINE=msm8226-perf
   setmakeoptions
-  cdbitbake msm-x11-image
+  cdbitbake msm-image
 }
 
 buildboth8226() {
