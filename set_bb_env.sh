@@ -141,6 +141,23 @@ buildboth8226() {
   buildperf8226
 }
 
+build8916() {
+  export MACHINE=msm8916
+  setmakeoptions
+  cdbitbake msm-x11-image
+}
+
+buildperf8916() {
+  export MACHINE=msm8916-perf
+  setmakeoptions
+  cdbitbake msm-x11-image
+}
+
+buildboth8916() {
+  build8916 && \
+  buildperf8916
+}
+
 setmakeoptions() {
   export BB_NUMBER_THREADS=20
   export PARALLEL_MAKE="-j 20"
