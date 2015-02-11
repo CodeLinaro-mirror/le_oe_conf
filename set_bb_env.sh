@@ -259,14 +259,43 @@ restore_mcm_tmp_entries() {
   fi
 }
 
+#function to save CNE related tmp-eglibc entries before deleting sstate-cache and tmp-eglibc folders
+save_cne_tmp_entries() {
+  TMP_DIR=${WS}/oe-core/build/tmp-eglibc/work/armv7a-vfp-neon-oe-linux-gnueabi
+  cne_directories=$(ls -d ${TMP_DIR}/cne-mdm* 2> /dev/null | wc -l)
+  source_found=`find ${WS} -maxdepth 4 -type d -path "*/noship-cne/mdm"`
+
+  if [[ ! -n "$source_found" && "cne_directories" != "0" && ! -d tmp-cne-package ]]
+  then
+      mkdir tmp-cne-package
+      cp -prf ${TMP_DIR}/cne-mdm* tmp-cne-package
+  fi
+}
+
+#function to restore CNE related tmp-eglibc entries after deleting sstate-cache and tmp-eglibc folders
+restore_cne_tmp_entries() {
+  cd ${WS}/oe-core/build
+  TMP_DIR=${WS}/oe-core/build/tmp-eglibc/work/armv7a-vfp-neon-oe-linux-gnueabi
+  source_found=`find ${WS} -maxdepth 4 -type d -path "*/noship-cne/mdm"`
+
+  if [[ ! -n "$source_found" && -d tmp-cne-package ]]
+  then
+      mkdir -p ${TMP_DIR}
+      cp -prf tmp-cne-package/* ${TMP_DIR}
+      set +x
+      echo "CNE related tmp-eglibc entries have been restored"
+  fi
+}
 buildclean() {
   set -x
   cd ${WS}/oe-core/build
 
+  save_cne_tmp_entries
   save_mcm_tmp_entries
 
   rm -rf bitbake.lock pseudodone sstate-cache tmp-eglibc cache && cd - || cd -
 
+  restore_cne_tmp_entries
   restore_mcm_tmp_entries
   set +x
 }
