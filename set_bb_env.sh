@@ -141,6 +141,23 @@ buildboth8226() {
   buildperf8226
 }
 
+build8026() {
+  export MACHINE=apq8026
+  setmakeoptions
+  cdbitbake msm-x11-image
+}
+
+buildperf8026() {
+  export MACHINE=apq8026-perf
+  setmakeoptions
+  cdbitbake msm-x11-image
+}
+
+buildboth8026() {
+  build8026 && \
+  buildperf8026
+}
+
 setmakeoptions() {
   export BB_NUMBER_THREADS=20
   export PARALLEL_MAKE="-j 20"
