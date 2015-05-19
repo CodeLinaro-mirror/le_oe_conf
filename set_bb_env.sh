@@ -179,8 +179,9 @@ restore_mcm_tmp_entries() {
 save_cne_tmp_entries() {
   TMP_DIR=${WS}/oe-core/build/tmp-eglibc/work/armv7a-vfp-neon-oe-linux-gnueabi
   cne_directories=$(ls -d ${TMP_DIR}/cne-mdm* 2> /dev/null | wc -l)
+  source_found=`find ${WS} -type d -path "*/noship-cne/mdm"`
 
-  if [[ ! -d ${WS}/vendor/qcom/proprietary/noship-cne/mdm && "cne_directories" != "0" && ! -d tmp-cne-package ]]
+  if [[ ! -n "$source_found" && "cne_directories" != "0" && ! -d tmp-cne-package ]]
   then
       mkdir tmp-cne-package
       cp -prf ${TMP_DIR}/cne-mdm* tmp-cne-package
@@ -191,7 +192,9 @@ save_cne_tmp_entries() {
 restore_cne_tmp_entries() {
   cd ${WS}/oe-core/build
   TMP_DIR=${WS}/oe-core/build/tmp-eglibc/work/armv7a-vfp-neon-oe-linux-gnueabi
-  if [[ ! -d ${WS}/vendor/qcom/proprietary/noship-cne/mdm && -d tmp-cne-package ]]
+  source_found=`find ${WS} -type d -path "*/noship-cne/mdm"`
+
+  if [[ ! -n "$source_found" && -d tmp-cne-package ]]
   then
       mkdir -p ${TMP_DIR}
       cp -prf tmp-cne-package/* ${TMP_DIR}
