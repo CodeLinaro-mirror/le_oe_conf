@@ -1,0 +1,92 @@
+diff --git a/meta/classes/libc-package.bbclass b/meta/classes/libc-package.bbclass
+index 74e2078..6f4c6ca 100644
+--- a/meta/classes/libc-package.bbclass
++++ b/meta/classes/libc-package.bbclass
+@@ -96,14 +96,14 @@ do_prep_locale_tree() {
+ 	treedir=${WORKDIR}/locale-tree
+ 	rm -rf $treedir
+ 	mkdir -p $treedir/${base_bindir} $treedir/${base_libdir} $treedir/${datadir} $treedir/${localedir}
+-	tar -cf - -C ${LOCALETREESRC}${datadir} -ps i18n | tar -xf - -C $treedir/${datadir}
++	tar -cf - -C ${LOCALETREESRC}${datadir} -p i18n | tar -xf - -C $treedir/${datadir}
+ 	# unzip to avoid parsing errors
+ 	for i in $treedir/${datadir}/i18n/charmaps/*gz; do 
+ 		gunzip $i
+ 	done
+-	tar -cf - -C ${LOCALETREESRC}${base_libdir} -ps . | tar -xf - -C $treedir/${base_libdir}
++	tar -cf - -C ${LOCALETREESRC}${base_libdir} -p . | tar -xf - -C $treedir/${base_libdir}
+ 	if [ -f ${STAGING_DIR_NATIVE}${prefix_native}/lib/libgcc_s.* ]; then
+-		tar -cf - -C ${STAGING_DIR_NATIVE}/${prefix_native}/${base_libdir} -ps libgcc_s.* | tar -xf - -C $treedir/${base_libdir}
++		tar -cf - -C ${STAGING_DIR_NATIVE}/${prefix_native}/${base_libdir} -p libgcc_s.* | tar -xf - -C $treedir/${base_libdir}
+ 	fi
+ 	install -m 0755 ${LOCALETREESRC}${bindir}/localedef $treedir/${base_bindir}
+ }
+@@ -113,7 +113,7 @@ do_collect_bins_from_locale_tree() {
+ 
+ 	parent=$(dirname ${localedir})
+ 	mkdir -p ${PKGD}/$parent
+-	tar -cf - -C $treedir/$parent -ps $(basename ${localedir}) | tar -xf - -C ${PKGD}$parent
++	tar -cf - -C $treedir/$parent -p $(basename ${localedir}) | tar -xf - -C ${PKGD}$parent
+ }
+ 
+ inherit qemu
+diff --git a/meta/classes/package.bbclass b/meta/classes/package.bbclass
+index f25f567..18de89a 100644
+--- a/meta/classes/package.bbclass
++++ b/meta/classes/package.bbclass
+@@ -453,7 +453,7 @@ python perform_packagecopy () {
+     # Start by package population by taking a copy of the installed
+     # files to operate on
+     # Preserve sparse files and hard links
+-    cmd = 'tar -cf - -C %s -ps . | tar -xf - -C %s' % (dest, dvar)
++    cmd = 'tar -cf - -C %s -p . | tar -xf - -C %s' % (dest, dvar)
+     retval = subprocess.call(cmd, shell=True)
+     if retval:
+         bb.fatal("file copy failed with exit code %s (cmd was %s)" % (retval, cmd))
+diff --git a/meta/classes/populate_sdk_deb.bbclass b/meta/classes/populate_sdk_deb.bbclass
+index 3e123ac..0e549cd 100644
+--- a/meta/classes/populate_sdk_deb.bbclass
++++ b/meta/classes/populate_sdk_deb.bbclass
+@@ -13,7 +13,7 @@ populate_sdk_post_deb () {
+ 	local target_rootfs=$1
+ 
+ 	mkdir -p ${target_rootfs}/etc
+-	tar -cf - -C ${STAGING_ETCDIR_NATIVE} -ps apt | tar -xf - -C ${target_rootfs}/etc
++	tar -cf - -C ${STAGING_ETCDIR_NATIVE} -p apt | tar -xf - -C ${target_rootfs}/etc
+ }
+ 
+ populate_sdk_deb () {
+diff --git a/meta/classes/staging.bbclass b/meta/classes/staging.bbclass
+index b522c7d..ae1c546 100644
+--- a/meta/classes/staging.bbclass
++++ b/meta/classes/staging.bbclass
+@@ -13,7 +13,7 @@ sysroot_stage_dir() {
+ 	# However we always want to stage a $src itself, even if it's empty
+ 	mkdir -p "$dest"
+ 	if [ -d "$src" ]; then
+-		tar -cf - -C "$src" -ps . | tar -xf - -C "$dest"
++		tar -cf - -C "$src" -p . | tar -xf - -C "$dest"
+ 	fi
+ }
+ 
+diff --git a/meta/lib/oe/path.py b/meta/lib/oe/path.py
+index da044ba..1310e38 100644
+--- a/meta/lib/oe/path.py
++++ b/meta/lib/oe/path.py
+@@ -81,7 +81,7 @@ def copytree(src, dst):
+     # This way we also preserve hardlinks between files in the tree.
+ 
+     bb.utils.mkdirhier(dst)
+-    cmd = 'tar -cf - -C %s -ps . | tar -xf - -C %s' % (src, dst)
++    cmd = 'tar -cf - -C %s -p . | tar -xf - -C %s' % (src, dst)
+     check_output(cmd, shell=True, stderr=subprocess.STDOUT)
+ 
+ def copyhardlinktree(src, dst):
+@@ -93,7 +93,7 @@ def copyhardlinktree(src, dst):
+     if (os.stat(src).st_dev ==  os.stat(dst).st_dev):
+         # Need to copy directories only with tar first since cp will error if two 
+         # writers try and create a directory at the same time
+-        cmd = 'cd %s; find . -type d -print | tar -cf - -C %s -ps --files-from - | tar -xf - -C %s' % (src, src, dst)
++        cmd = 'cd %s; find . -type d -print | tar -cf - -C %s -p --files-from - | tar -xf - -C %s' % (src, src, dst)
+         check_output(cmd, shell=True, stderr=subprocess.STDOUT)
+         if os.path.isdir(src):
+             src = src + "/*"
