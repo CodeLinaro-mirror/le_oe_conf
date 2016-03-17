@@ -85,6 +85,7 @@ buildboth9607() {
 build8009() {
   export MACHINE=apq8009
   cdbitbake mdm-image
+  cdbitbake apq8009-persist-image
 }
 
 buildperfcalifornium() {
