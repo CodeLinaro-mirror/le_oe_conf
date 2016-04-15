@@ -98,6 +98,13 @@ EOF
    git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tarch.patch && echo "Tar patch applied"
 fi
 
+#tar: Fix build errors introduced by tar version 1.27
+#To fix this, drop the -s from -ps if -c exists.
+if [[ -f ${WS}/oe-core/$scriptdir/tar-fixes.patch && ! -f ${WS}/oe-core/$scriptdir/tar-fixes-patch-applied.txt ]]
+then
+    git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tar-fixes.patch && echo "Patch for tar fixes applied" > ${WS}/oe-core/$scriptdir/tar-fixes-patch-applied.txt
+fi
+
 # Convienence function provided for backwards compat with the
 # earlier versions of the QuIC provided OE Linux distro.
 build9615() {
