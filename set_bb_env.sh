@@ -19,12 +19,23 @@ fi
 umask 022
 unset MACHINE
 
+# OE doesn't want a set-gid directory for its tmpdir
+BT="./build/tmp-glibc"
+if [ ! -d ${BT} ]
+then
+  mkdir -m u=rwx,g=rx,g-s,o=  ${BT}
+elif [ -g ${BT} ]
+then
+  chmod -R g-s ${BT}
+fi
+unset BT
+
 # Find where the global conf directory is...
 scriptdir="$(dirname "${BASH_SOURCE}")"
-echo "scriptdir=$scriptdir"
 # Find where the workspace is...
-WS=$(readlink -f $scriptdir/..)
-export WORKSPACE=${WS}
+WS=$(readlink -f $scriptdir/../..)
+export WORKSPACE=${WS}/..
+echo "WORKSPACE=$WORKSPACE"
 
 # Convienence function provided for the QuIC provided OE Linux distro.
 
@@ -57,9 +68,9 @@ rebake() {
 # going to source the OE build environment setup script they provided.
 # This will dump the user in ${WS}/yocto/build, ready to run the 
 # convienence function or straight up bitbake commands.
-. ${WS}/poky/oe-init-build-env
+. ${WS}/oe-init-build-env
 
-   for layer in meta-msm;
+   for layer in meta-qti-bsp;
        do
           if [ -d ${WS}/$layer ]; then
               echo "BBLAYERS += \"$(readlink -f ${WS}/)/$layer\"" >> ${WS}/build/conf/bblayers.conf;
