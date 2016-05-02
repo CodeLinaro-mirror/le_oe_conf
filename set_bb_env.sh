@@ -41,7 +41,7 @@ echo "WORKSPACE=$WORKSPACE"
 
 buildauto_msm8996() {
   export MACHINE=msm8996
-  cdbitbake msm8996-image-automotive
+  cdbitbake automotive-image
 }
 
 buildclean() {
