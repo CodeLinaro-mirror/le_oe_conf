@@ -81,7 +81,7 @@ rebake() {
 # convienence function or straight up bitbake commands.
 . ${WS}/oe-init-build-env
 
-   for layer in meta-qti-bsp;
+   for layer in meta-agl/meta-ivi-common meta-agl/meta-agl meta-agl/meta-agl-bsp meta-openembedded/meta-oe meta-openembedded/meta-multimedia meta-openembedded/meta-ruby meta-openembedded/meta-efl meta-agl-demo meta-qt5 meta-qti-bsp;
        do
           if [ -d ${WS}/$layer ]; then
               echo "BBLAYERS += \"$(readlink -f ${WS}/)/$layer\"" >> ${WS}/build/conf/bblayers.conf;
