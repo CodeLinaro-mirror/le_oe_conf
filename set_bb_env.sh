@@ -27,6 +27,7 @@ fi
 
 umask 022
 unset MACHINE
+unset WLANMOD
 
 # OE doesn't want a set-gid directory for its tmpdir
 BT="./build/tmp-glibc"
@@ -83,7 +84,14 @@ buildboth9607() {
 }
 
 build8009() {
-  export MACHINE=apq8009
+  export MACHINE=apq8009 WLANMOD=rome
+  cdbitbake mdm-image
+  cdbitbake apq8009-persist-image
+  cdbitbake mdm-recovery-image
+}
+
+build8009rome() {
+  export MACHINE=apq8009 WLANMOD=rome
   cdbitbake mdm-image
   cdbitbake apq8009-persist-image
   cdbitbake mdm-recovery-image
@@ -134,4 +142,4 @@ rebake() {
 # (BBLAYERS is explicitly blocked from this within OE-Core itself, though...)
 # oe-init-build-env calls oe-buildenv-internal which sets
 # BB_ENV_EXTRAWHITE, append our vars to the list
-export BB_ENV_EXTRAWHITE="${BB_ENV_EXTRAWHITE} DL_DIR"
+export BB_ENV_EXTRAWHITE="${BB_ENV_EXTRAWHITE} DL_DIR WLANMOD"
