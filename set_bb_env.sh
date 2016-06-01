@@ -12,7 +12,7 @@ then
   echo ""
   echo "### sudo ln -sf /bin/bash /bin/sh ### "
   echo ""
-  exit 1
+  return
 fi
 
 # The SHELL variable also needs to be set to /bin/bash otherwise the build
