@@ -12,6 +12,7 @@ then
   echo ""
   echo "### sudo ln -sf /bin/bash /bin/sh ### "
   echo ""
+  set +x
   return
 fi
 
