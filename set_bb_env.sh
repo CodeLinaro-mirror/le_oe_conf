@@ -59,7 +59,7 @@ buildclean() {
   set -x
   cd ${WS}/build
 
-  rm -rf bitbake.lock sstate-cache tmp-eglibc cache && cd - || cd -
+  rm -rf bitbake.lock sstate-cache tmp-glibc cache && cd - || cd -
   set +x
 }
 
