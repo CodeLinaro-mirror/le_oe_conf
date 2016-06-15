@@ -86,6 +86,7 @@ build8009() {
   export MACHINE=apq8009
   cdbitbake mdm-image
   cdbitbake apq8009-persist-image
+  cdbitbake apq8009-cache-image
   cdbitbake mdm-recovery-image
 }
 
