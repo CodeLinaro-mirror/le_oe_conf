@@ -105,6 +105,14 @@ then
     git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tar-fixes.patch && echo "Patch for tar fixes applied" > ${WS}/oe-core/$scriptdir/tar-fixes-patch-applied.txt
 fi
 
+# adding add and delete task functions to fix the HY11 build errors
+
+if [[ -f ${WS}/oe-core/$scriptdir/add_delete_task.patch && ! -f ${WS}/oe-core/$scriptdir/add_delete_task_applied.txt ]]
+then
+    git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/add_delete_task.patch && echo "Patch to add and delete task for HY11 build fixes applied" > ${WS}/oe-core/$scriptdir/add_delete_task_applied.txt
+fi
+
+
 # Convienence function provided for backwards compat with the
 # earlier versions of the QuIC provided OE Linux distro.
 build9615() {

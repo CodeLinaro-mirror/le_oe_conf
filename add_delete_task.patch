@@ -1,0 +1,56 @@
+From ea8464b40703cf187a3ba02fb99a9b2baa79b71f Mon Sep 17 00:00:00 2001
+From: Phanendra Yarra <pyarra@codeaurora.org>
+Date: Mon, 20 Jun 2016 16:50:48 +0530
+Subject: [PATCH] adding addtask and deltask
+
+For fixing HY11 build issues for GPS projects
+
+Change-Id: I2396018fb9f470d52f5caf2de81b4933192b2de1
+---
+ lib/bb/build.py | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/bitbake/lib/bb/build.py b/bitbake/lib/bb/build.py
+index bfc176d..6acac37 100644
+--- a/bitbake/lib/bb/build.py
++++ b/bitbake/lib/bb/build.py
+@@ -621,3 +621,36 @@ def remove_task(task, kill, d):
+        If kill is 1, also remove tasks that depend on this task."""
+ 
+     data.delVarFlag(task, 'task', d)
++
++def addtask(task, before, after, d):
++    if task[:3] != "do_":
++        task = "do_" + task
++
++    d.setVarFlag(task, "task", 1)
++    bbtasks = d.getVar('__BBTASKS') or []
++    if not task in bbtasks:
++        bbtasks.append(task)
++    d.setVar('__BBTASKS', bbtasks)
++
++    existing = d.getVarFlag(task, "deps") or []
++    if after is not None:
++        # set up deps for function
++        for entry in after.split():
++            if entry not in existing:
++                existing.append(entry)
++    d.setVarFlag(task, "deps", existing)
++    if before is not None:
++        # set up things that depend on this func
++        for entry in before.split():
++            existing = d.getVarFlag(entry, "deps") or []
++            if task not in existing:
++                d.setVarFlag(entry, "deps", [task] + existing)
++
++def deltask(task, d):
++    if task[:3] != "do_":
++        task = "do_" + task
++
++    bbtasks = d.getVar('__BBDELTASKS') or []
++    if not task in bbtasks:
++        bbtasks.append(task)
++    d.setVar('__BBDELTASKS', bbtasks)
+-- 
+1.9.1
+
