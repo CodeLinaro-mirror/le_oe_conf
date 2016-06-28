@@ -83,6 +83,11 @@ buildboth9607() {
   buildperf9607
 }
 
+build-8016-image() {
+  export MACHINE=apq8016
+  cdbitbake mdm-image
+}
+
 build8009() {
   export MACHINE=apq8009 WLANMOD=rome
   cdbitbake mdm-image
