@@ -54,7 +54,7 @@ echo "WORKSPACE=$WORKSPACE"
 buildauto_msm8996() {
   export MACHINE=msm8996
 #  export DISTRO="poky-agl"
-  addagl_layer_bbmask
+  addagl_layer
   cdbitbake automotive-image
 }
 
@@ -84,18 +84,18 @@ rebake() {
 # convienence function or straight up bitbake commands.
 . ${WS}/oe-init-build-env
 
-addagl_layer_bbmask()
+addagl_layer()
 {
    if [ -z "`grep "meta-ivi-common" ${WS}/build/conf/bblayers.conf`" ]; then
-
        for layer in meta-agl/meta-ivi-common meta-agl/meta-agl meta-agl/meta-agl-bsp meta-openembedded/meta-oe meta-openembedded/meta-multimedia meta-openembedded/meta-ruby meta-openembedded/meta-efl meta-agl-demo meta-qt5 meta-qti-bsp meta-qti-bsp-prop;
           do
              if [ -d ${WS}/$layer ]; then
                 echo "BBLAYERS += \"$(readlink -f ${WS}/)/$layer\"" >> ${WS}/build/conf/bblayers.conf;
              fi
           done;
-
-       cat ${WS}/build/conf/agl_bbmask.conf >> ${WS}/build/conf/local.conf
+   fi
+   if [ -z "`grep "recipes-bsp\/msm7k" ${WS}/build/conf/local.conf`" ]; then
+      cat ${WS}/build/conf/agl_bbmask.conf >> ${WS}/build/conf/local.conf;
    fi
 }
 
