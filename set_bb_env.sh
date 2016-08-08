@@ -53,7 +53,7 @@ echo "WORKSPACE=$WORKSPACE"
 
 buildauto_msm8996() {
   export MACHINE=msm8996
-#  export DISTRO="poky-agl"
+  export DISTRO="poky-agl"
   addagl_layer
   cdbitbake automotive-image
 }
@@ -93,9 +93,7 @@ addagl_layer()
                 echo "BBLAYERS += \"$(readlink -f ${WS}/)/$layer\"" >> ${WS}/build/conf/bblayers.conf;
              fi
           done;
-   fi
-   if [ -z "`grep "recipes-bsp\/msm7k" ${WS}/build/conf/local.conf`" ]; then
-      cat ${WS}/build/conf/agl_bbmask.conf >> ${WS}/build/conf/local.conf;
+          cat ${WS}/build/conf/agl_bbmask.conf >> ${WS}/build/conf/bblayers.conf;
    fi
 }
 
