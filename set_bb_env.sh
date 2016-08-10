@@ -54,7 +54,6 @@ echo "WORKSPACE=$WORKSPACE"
 buildauto_msm8996() {
   export MACHINE=msm8996
   export DISTRO="poky-agl"
-  addagl_layer
   cdbitbake automotive-image
 }
 
@@ -84,8 +83,6 @@ rebake() {
 # convienence function or straight up bitbake commands.
 . ${WS}/oe-init-build-env
 
-addagl_layer()
-{
    if [ -z "`grep "meta-ivi-common" ${WS}/build/conf/bblayers.conf`" ]; then
        for layer in meta-agl/meta-ivi-common meta-agl/meta-agl meta-agl/meta-agl-bsp meta-openembedded/meta-oe meta-openembedded/meta-multimedia meta-openembedded/meta-ruby meta-openembedded/meta-efl meta-agl-demo meta-qt5 meta-qti-bsp meta-qti-bsp-prop;
           do
@@ -95,7 +92,6 @@ addagl_layer()
           done;
           cat ${WS}/build/conf/agl_bbmask.conf >> ${WS}/build/conf/bblayers.conf;
    fi
-}
 
 # Let bitbake use the following env-vars as if they were pre-set bitbake ones.
 # (BBLAYERS is explicitly blocked from this within OE-Core itself, though...)
