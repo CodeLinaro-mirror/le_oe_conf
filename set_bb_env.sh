@@ -52,19 +52,12 @@ echo "WORKSPACE=$WORKSPACE"
 # Convienence function provided for the QuIC provided OE Linux distro.
 
 buildauto_msm8996() {
-  export MACHINE=8x96auto
   export DISTRO="poky-agl"
   cdbitbake automotive-image
 }
 buildauto_8x96mctm() {
-  export MACHINE=8x96mctm
   export DISTRO="poky-agl"
   cdbitbake mctm-image
-}
-buildauto_8x96() {
-  export MACHINE=8x96auto
-  export DISTRO="poky-agl"
-  cdbitbake automotive-image
 }
 
 buildclean() {
