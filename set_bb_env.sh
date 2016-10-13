@@ -88,6 +88,17 @@ build-8016-image() {
   cdbitbake mdm-image
 }
 
+build-8016-perf-image() {
+  export MACHINE=apq8016-perf
+  cdbitbake mdm-perf-image
+}
+
+build-both-8016-images() {
+  build-8016-image
+  build-8016-perf-image
+}
+
+
 build8009() {
   export MACHINE=apq8009 WLANMOD=rome
   cdbitbake mdm-image
