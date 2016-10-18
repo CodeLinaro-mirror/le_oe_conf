@@ -59,7 +59,7 @@ buildauto_msm8996() {
 buildauto_8x96mctm() {
   export MACHINE="8x96mctm"
   export DISTRO="poky-agl"
-  cdbitbake mctm-image
+  cdbitbake automotive-image
 }
 
 buildclean() {
