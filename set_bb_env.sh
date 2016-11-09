@@ -63,8 +63,22 @@ buildauto_8x96mctm() {
   cdbitbake automotive-image
 }
 
-buildauto_8x96hyp() {
-  export MACHINE="8x96hyp"
+
+build-8x96auto-image() {
+  export MACHINE="8x96auto"
+  export DISTRO="poky-agl"
+  cdbitbake automotive-image
+}
+
+
+build-8x96autofusion-image() {
+  export MACHINE="8x96autofusion"
+  export DISTRO="poky-agl"
+  cdbitbake automotive-image
+}
+
+build_8x96autohyp-image() {
+  export MACHINE="8x96autohyp"
   export DISTRO="poky-agl"
   cdbitbake automotive-image
 }
