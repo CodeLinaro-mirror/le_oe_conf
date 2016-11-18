@@ -164,9 +164,15 @@ buildperf9640() {
   cdbitbake mdm-perf-image
 }
 
+build2k9640() {
+  export MACHINE=mdm9640-2k
+  cdbitbake mdm-image
+}
+
 buildboth9640() {
   build9640
   buildperf9640
+  build2k9640
 }
 
 buildferrum() {
