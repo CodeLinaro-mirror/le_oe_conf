@@ -63,6 +63,7 @@ buildperf9640() {
 
 buildboth9640() {
   build9640
+  find tmp-glibc downloads -name "*update-rc.d*" | xargs rm -rf
   buildperf9640
 }
 
@@ -79,6 +80,7 @@ buildperf9607() {
 
 buildboth9607() {
   build9607
+  find tmp-glibc downloads -name "*update-rc.d*" | xargs rm -rf || true
   buildperf9607
 }
 
@@ -99,6 +101,7 @@ buildcalifornium() {
 
 buildbothcalifornium() {
   buildcalifornium
+  find tmp-glibc downloads -name "*update-rc.d*" | xargs rm -rf || true
   buildperfcalifornium
 }
 
