@@ -99,7 +99,7 @@ rebake() {
 . ${WS}/oe-init-build-env
 
    if [ -z "`grep "meta-ivi-common" ${WS}/build/conf/bblayers.conf`" ]; then
-       for layer in meta-agl/meta-ivi-common meta-agl/meta-agl meta-agl/meta-agl-bsp meta-openembedded/meta-oe meta-openembedded/meta-multimedia meta-openembedded/meta-ruby meta-openembedded/meta-efl meta-openembedded/meta-networking meta-openembedded/meta-python meta-agl-demo meta-qt5 meta-qti-bsp meta-qti-bsp-noship meta-qti-bsp-prop meta-qti-internal meta-agl/meta-agl-security meta-amb meta-rust meta-security-isafw meta-ivi/meta-ivi meta-genivi-demo/meta-genivi-demo;
+       for layer in meta-agl/meta-ivi-common meta-agl/meta-agl meta-agl/meta-agl-bsp meta-openembedded/meta-oe meta-openembedded/meta-multimedia meta-openembedded/meta-ruby meta-openembedded/meta-efl meta-openembedded/meta-networking meta-openembedded/meta-python meta-agl-demo meta-qt5 meta-qti-bsp meta-qti-bsp-noship meta-qti-bsp-prop meta-qti-internal meta-agl/meta-agl-security meta-amb meta-rust meta-security-isafw meta-ivi/meta-ivi meta-genivi-demo/meta-genivi-demo meta-intel-iot-security/meta-security-smack;
           do
              if [ -d ${WS}/$layer ]; then
                 echo "BBLAYERS += \"$(readlink -f ${WS}/)/$layer\"" >> ${WS}/build/conf/bblayers.conf;
