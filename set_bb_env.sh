@@ -52,12 +52,28 @@ echo "WORKSPACE=$WORKSPACE"
 # Convienence function provided for the QuIC provided OE Linux distro.
 
 
+unset_bb_env() {
+  unset DISTRO MACHINE PRODUCT VARIANT
+}
+
 build-8x96auto-image() {
+  unset_bb_env
   export MACHINE="8x96auto"
-  export DISTRO="poky-agl"
+  export DISTRO=auto
   cdbitbake automotive-image
 }
 
+
+build-8x96auto-perf-image() {
+  unset_bb_env
+  export MACHINE="8x96auto"
+  export DISTRO=auto-perf
+  cdbitbake automotive-image
+}
+build-all-8x96auto-images() {
+build-8x96auto-image
+build-8x96auto-perf-image
+}
 
 build-8x96autofusion-image() {
   export MACHINE="8x96autofusion"
