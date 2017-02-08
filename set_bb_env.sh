@@ -61,6 +61,7 @@ build-8x96auto-image() {
   export MACHINE="8x96auto"
   export DISTRO=auto
   cdbitbake automotive-image
+  cdbitbake machine-recovery-image
 }
 
 
@@ -79,6 +80,7 @@ build-8x96autofusion-image() {
   export MACHINE="8x96autofusion"
   export DISTRO="poky-agl"
   cdbitbake automotive-image
+  cdbitbake machine-recovery-image
 }
 
 build_8x96autogvmqin-image() {
