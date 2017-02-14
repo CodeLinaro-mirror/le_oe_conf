@@ -67,7 +67,7 @@ build-8x96auto-image() {
 build-8x96auto-perf-image() {
   unset_bb_env
   export MACHINE="8x96auto"
-  export DISTRO=auto-perf
+  export DISTRO=auto
   cdbitbake automotive-image
 }
 build-all-8x96auto-images() {
@@ -81,10 +81,19 @@ build-8x96autofusion-image() {
   cdbitbake automotive-image
 }
 
-build_8x96autohyp-image() {
-  export MACHINE="8x96autohyp"
-  export DISTRO="poky-agl"
+build_8x96autogvmqin-image() {
+  export MACHINE="8x96auto"
+  export DISTRO=auto
   cdbitbake automotive-image
+}
+build_8x96autogvmred-image() {
+  export MACHINE="8x96auto"
+  export DISTRO=auto
+  cdbitbake automotive-image
+}
+build_8x96autohyp-image() {
+build_8x96autogvmqin-image
+build_8x96autogvmred-image
 }
 
 
