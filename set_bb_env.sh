@@ -89,20 +89,20 @@ build8009() {
   cdbitbake mdm-image
 }
 
-buildperfcalifornium() {
-  export MACHINE=mdmcalifornium-perf
+buildperf9650() {
+  export MACHINE=mdm9650-perf
   cdbitbake mdm-perf-image
 }
-buildcalifornium() {
-  export MACHINE=mdmcalifornium
+build9650() {
+  export MACHINE=mdm9650
   cdbitbake mdm-image && \
   cdbitbake mdm-recovery-image
 }
 
-buildbothcalifornium() {
-  buildcalifornium
+buildboth9650() {
+  build9650
   find tmp-glibc downloads -name "*update-rc.d*" | xargs rm -rf || true
-  buildperfcalifornium
+  buildperf9650
 }
 
 buildclean() {
