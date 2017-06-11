@@ -57,6 +57,11 @@ build9640() {
   cdbitbake mdm-recovery-image
 }
 
+buildhf9640() {
+  export MACHINE=mdm9640-hf
+  cdbitbake mdm-hf-image
+}
+
 buildperf9640() {
   export MACHINE=mdm9640-perf
   cdbitbake mdm-perf-image
@@ -65,6 +70,7 @@ buildperf9640() {
 buildboth9640() {
   build9640
   buildperf9640
+  buildhf9640
 }
 
 buildclean() {
