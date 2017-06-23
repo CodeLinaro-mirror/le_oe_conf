@@ -68,10 +68,16 @@ buildperf9640() {
   cdbitbake mdm-perf-image
 }
 
+buildhfperf9640() {
+  export MACHINE=mdm9640-hf-perf
+  cdbitbake mdm-hf-perf-image
+}
+
 buildboth9640() {
   build9640
   buildperf9640
   buildhf9640
+  buildhfperf9640
 }
 
 buildclean() {
