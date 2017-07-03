@@ -39,6 +39,14 @@ then
 fi
 unset BT
 
+# Remove templateconf if its already present and set TEMPLATECONF
+if [ -f ${WS}/oe-core/build/conf/templateconf.cfg ]
+then
+  rm -f ${WS}/oe-core/build/conf/templateconf.cfg
+fi
+
+export TEMPLATECONF="meta/conf"
+
 # Find where the global conf directory is...
 scriptdir="$(dirname "${BASH_SOURCE}")"
 # Find where the workspace is...
