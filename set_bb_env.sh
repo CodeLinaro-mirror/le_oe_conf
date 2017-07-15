@@ -99,7 +99,8 @@ build8009() {
 
 buildperf9650() {
   export MACHINE=mdm9650-perf
-  cdbitbake mdm-perf-image
+  cdbitbake mdm-perf-image && \
+  cdbitbake mdm-recovery-image
 }
 build9650() {
   export MACHINE=mdm9650
