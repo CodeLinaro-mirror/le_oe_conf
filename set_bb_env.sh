@@ -166,7 +166,8 @@ buildperf9640() {
 
 build2k9640() {
   export MACHINE=mdm9640-2k
-  cdbitbake mdm-image
+  cdbitbake mdm-image && \
+  cdbitbake mdm-recovery-image
 }
 
 build2kperf9640() {
