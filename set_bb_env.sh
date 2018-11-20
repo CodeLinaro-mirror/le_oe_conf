@@ -38,78 +38,35 @@ python $scriptdir/get_bblayers.py ${WS}/oe-core \"meta*\" > $scriptdir/bblayers.
 
 # Add the no-op siggen fix to the bitbake library
 # [YOCTO #5741]
-if [[ ! -f ${WS}/oe-core/$scriptdir/siggen.patch ]]
+if [ -f ${WS}/oe-core/$scriptdir/siggen.patch ]
 then
-   echo
-   cat << EOF > ${WS}/oe-core/$scriptdir/siggen.patch
-diff --git a/bitbake/lib/bb/siggen.py b/bitbake/lib/bb/siggen.py
-index 9db29a2..a54357a 100644
---- a/bitbake/lib/bb/siggen.py
-+++ b/bitbake/lib/bb/siggen.py
-@@ -34,7 +34,9 @@  class SignatureGenerator(object):
-     name = "noop"
-
-     def __init__(self, data):
--        return
-+        self.taskhash = {}
-+        self.runtaskdeps = {}
-+        self.file_checksum_values = {}
-
-     def finalise(self, fn, d, varient):
-         return
-@@ -42,7 +44,7 @@  class SignatureGenerator(object):
-     def get_taskhash(self, fn, task, deps, dataCache):
-         return "0"
-
--    def set_taskdata(self, hashes, deps):
-+    def set_taskdata(self, hashes, deps, checksum):
-         return
-
-     def stampfile(self, stampbase, file_name, taskname, extrainfo):
-EOF
-   git apply -p2 --directory=${WS}/oe-core/bitbake ${WS}/oe-core/$scriptdir/siggen.patch && echo "Siggen patch applied"
+    cd ${WS}/oe-core/bitbake && git apply -p1 --check ${WS}/oe-core/$scriptdir/siggen.patch 2> /dev/null && git apply -p1 ${WS}/oe-core/$scriptdir/siggen.patch && echo "Patch for siggen fix applied"
+    cd - > /dev/null
 fi
 
 # sstate.bbclass: fix parallel building issue with error pattern:
 # tar: ARCH/usr/share/aclocal/file.m4: file changed as we read it
 # [YOCTO #5122]
-if [[ ! -f ${WS}/oe-core/$scriptdir/tarch.patch ]]
+if [ -f ${WS}/oe-core/$scriptdir/tarch.patch ]
 then
-   echo
-   cat <<EOF > ${WS}/oe-core/$scriptdir/tarch.patch
-diff --git a/meta/classes/sstate.bbclass b/meta/classes/sstate.bbclass
-index 28dc312..590ce3c 100644
---- a/meta/classes/sstate.bbclass
-+++ b/meta/classes/sstate.bbclass
-@@ -560,7 +560,12 @@ sstate_create_package () {
- 	TFILE=\`mktemp \${SSTATE_PKG}.XXXXXXXX\`
- 	# Need to handle empty directories
- 	if [ "\$(ls -A)" ]; then
-+		set +e
- 		tar -czf \$TFILE *
-+		if [ \$? -ne 0 -a \$? -ne 1 ]; then
-+			exit 1
-+		fi
-+		set -e
- 	else
- 		tar -cz --file=\$TFILE --files-from=/dev/null
- 	fi
-EOF
-   git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tarch.patch && echo "Tar patch applied"
+    cd ${WS}/oe-core && git apply -p1 --check ${WS}/oe-core/$scriptdir/tarch.patch 2> /dev/null && git apply -p1 ${WS}/oe-core/$scriptdir/tarch.patch && echo "Tarch patch applied"
+    cd - > /dev/null
 fi
 
 #tar: Fix build errors introduced by tar version 1.27
 #To fix this, drop the -s from -ps if -c exists.
-if [[ -f ${WS}/oe-core/$scriptdir/tar-fixes.patch && ! -f ${WS}/oe-core/$scriptdir/tar-fixes-patch-applied.txt ]]
+if [ -f ${WS}/oe-core/$scriptdir/tar-fixes.patch ]
 then
-    git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tar-fixes.patch && echo "Patch for tar fixes applied" > ${WS}/oe-core/$scriptdir/tar-fixes-patch-applied.txt
+    cd ${WS}/oe-core && git apply -p1 --check ${WS}/oe-core/$scriptdir/tar-fixes.patch 2> /dev/null && git apply -p1 ${WS}/oe-core/$scriptdir/tar-fixes.patch && echo "Patch for tar fixes applied"
+    cd - > /dev/null
 fi
 
 # adding add and delete task functions to fix the HY11 build errors
 
-if [[ -f ${WS}/oe-core/$scriptdir/add_delete_task.patch && ! -f ${WS}/oe-core/$scriptdir/add_delete_task_applied.txt ]]
+if [ -f ${WS}/oe-core/$scriptdir/add_delete_task.patch ]
 then
-    git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/add_delete_task.patch && echo "Patch to add and delete task for HY11 build fixes applied" > ${WS}/oe-core/$scriptdir/add_delete_task_applied.txt
+    cd ${WS}/oe-core && git apply -p1 --check ${WS}/oe-core/$scriptdir/add_delete_task.patch 2> /dev/null && git apply -p1 ${WS}/oe-core/$scriptdir/add_delete_task.patch && echo "Patch to add and delete task for HY11 build fixes applied"
+    cd - > /dev/null
 fi
 
 
