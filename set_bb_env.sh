@@ -67,7 +67,7 @@ index 9db29a2..a54357a 100644
 
      def stampfile(self, stampbase, file_name, taskname, extrainfo):
 EOF
-   git apply -p2 --directory=${WS}/oe-core/bitbake ${WS}/oe-core/$scriptdir/siggen.patch && echo "Siggen patch applied"
+   git apply --unsafe-paths -p2 --directory=${WS}/oe-core/bitbake ${WS}/oe-core/$scriptdir/siggen.patch && echo "Siggen patch applied"
 fi
 
 # sstate.bbclass: fix parallel building issue with error pattern:
@@ -95,14 +95,14 @@ index 28dc312..590ce3c 100644
  		tar -cz --file=\$TFILE --files-from=/dev/null
  	fi
 EOF
-   git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tarch.patch && echo "Tar patch applied"
+   git apply --unsafe-paths -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tarch.patch && echo "Tar patch applied"
 fi
 
 #tar: Fix build errors introduced by tar version 1.27
 #To fix this, drop the -s from -ps if -c exists.
 if [[ -f ${WS}/oe-core/$scriptdir/tar-fixes.patch && ! -f ${WS}/oe-core/$scriptdir/tar-fixes-patch-applied.txt ]]
 then
-    git apply -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tar-fixes.patch && echo "Patch for tar fixes applied" > ${WS}/oe-core/$scriptdir/tar-fixes-patch-applied.txt
+    git apply --unsafe-paths -p1 --directory=${WS}/oe-core ${WS}/oe-core/$scriptdir/tar-fixes.patch && echo "Patch for tar fixes applied" > ${WS}/oe-core/$scriptdir/tar-fixes-patch-applied.txt
 fi
 
 # Convienence function provided for backwards compat with the
