@@ -13,7 +13,7 @@ then
   exit 1
 fi
 umask 022
-unset MACHINE
+unset MACHINE FLOATABI
 
 # OE doesn't want a set-gid directory for its tmpdir
 BT="./build/tmp-glibc"
@@ -78,10 +78,25 @@ buildperf9607() {
   cdbitbake mdm-perf-image
 }
 
+build-9607-hf-image() {
+  export MACHINE=mdm9607-hf
+  export FLOATABI=hard
+  cdbitbake mdm-image
+  cdbitbake mdm-recovery-image
+}
+
+build-9607-hf-perf-image() {
+  export MACHINE=mdm9607-hf-perf
+  export FLOATABI=hard
+  cdbitbake mdm-perf-image
+}
+
 buildboth9607() {
   build9607
   buildperf9607
   buildpsm9607
+  build-9607-hf-image
+  build-9607-hf-perf-image
 }
 
 build8009() {
@@ -133,4 +148,4 @@ rebake() {
 # (BBLAYERS is explicitly blocked from this within OE-Core itself, though...)
 # oe-init-build-env calls oe-buildenv-internal which sets
 # BB_ENV_EXTRAWHITE, append our vars to the list
-export BB_ENV_EXTRAWHITE="${BB_ENV_EXTRAWHITE} DL_DIR"
+export BB_ENV_EXTRAWHITE="${BB_ENV_EXTRAWHITE} DL_DIR FLOATABI"
