@@ -1,0 +1,57 @@
+From 8b53b143f056a83129a8e6d07c0b549a33eed57c Mon Sep 17 00:00:00 2001
+From: Paul Eggleton <paul.eggleton@linux.intel.com>
+Date: Fri, 7 Sep 2012 16:22:54 +0100
+Subject: bitbake: cooker: fix handling of exceptions during exception
+ handling
+
+If an exception occurs during handling another exception we were
+getting a useless traceback such as the following, after which
+BitBake froze:
+
+ERROR: Command execution failed: Traceback (most recent call last):
+  File "/home/user/poky/poky/bitbake/lib/bb/command.py", line 84, in runAsyncCommand
+    self.cooker.updateCache()
+  File "/home/user/poky/poky/bitbake/lib/bb/cooker.py", line 1207, in updateCache
+    if not self.parser.parse_next():
+  File "/home/user/poky/poky/bitbake/lib/bb/cooker.py", line 1694, in parse_next
+    logger.error('Unable to parse %s', value.recipe,
+AttributeError: 'exceptions.TypeError' object has no attribute 'recipe'
+
+Fix this to print an actual traceback of the exception and exit
+gracefully (well, as gracefully as possible under the circumstances).
+
+The general fix for [YOCTO #2977].
+
+(Bitbake rev: 675b237a284dff84e972546774b69e2f89afb360)
+
+Change-Id: I2497001fdb93f7613e4ad3d5273db4cd49425265
+Signed-off-by: Paul Eggleton <paul.eggleton@linux.intel.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+Signed-off-by: Girish Hulamani <ghulam@codeaurora.org>
+---
+ lib/bb/cooker.py | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/lib/bb/cooker.py b/lib/bb/cooker.py
+index 1a9cab7..222cb65 100644
+--- a/lib/bb/cooker.py
++++ b/lib/bb/cooker.py
+@@ -1613,8 +1613,13 @@ class CookerParser(object):
+             sys.exit(1)
+         except Exception as exc:
+             etype, value, tb = sys.exc_info()
+-            logger.error('Unable to parse %s', value.recipe,
+-                         exc_info=(etype, value, exc.traceback))
++            if hasattr(value, "recipe"):
++                logger.error('Unable to parse %s', value.recipe,
++                            exc_info=(etype, value, exc.traceback))
++            else:
++                # Most likely, an exception occurred during raising an exception
++                import traceback
++                logger.error('Exception during parse: %s' % traceback.format_exc())
+             self.shutdown(clean=False)
+             sys.exit(1)
+ 
+-- 
+1.9.1
+

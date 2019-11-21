@@ -22,6 +22,18 @@ WS=$(readlink -f $scriptdir/../../..)
 # dynamic workspace layer functionality.
 python $scriptdir/get_bblayers.py ${WS}/oe-core \"meta*\" > $scriptdir/bblayers.conf
 
+if [ -f ${WS}/oe-core/$scriptdir/bitbake-fetch2-fix-malformed-URL-causing-a-useless-t.patch ]
+ then
+    cd ${WS}/oe-core/bitbake && git apply -p1 --check ${WS}/oe-core/$scriptdir/bitbake-fetch2-fix-malformed-URL-causing-a-useless-t.patch 2> /dev/null && git apply -p1 ${WS}/oe-core/$scriptdir/bitbake-fetch2-fix-malformed-URL-causing-a-useless-t.patch && echo "Patch for bitbake fixes applied"
+    cd - > /dev/null
+fi
+
+if [ -f ${WS}/oe-core/$scriptdir/bitbake-cooker-fix-handling-of-exceptions-during-exc.patch ]
+then
+    cd ${WS}/oe-core/bitbake && git apply -p1 --check ${WS}/oe-core/$scriptdir/bitbake-cooker-fix-handling-of-exceptions-during-exc.patch 2> /dev/null && git apply -p1 ${WS}/oe-core/$scriptdir/bitbake-cooker-fix-handling-of-exceptions-during-exc.patch && echo "Patch for bitbake fixes applied"
+     cd - > /dev/null
+fi
+
 # Edit the upstream .gitignore to ignore the build and bitbake dirs
 echo build   >> ${WS}/oe-core/.gitignore
 echo bitbake >> ${WS}/oe-core/.gitignore
