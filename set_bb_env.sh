@@ -80,12 +80,6 @@ build9607() {
   cdbitbake mdm-recovery-image
 }
 
-buildpsm9607() {
-  export MACHINE=mdm9607-psm
-  bitbake -fc cleanall data mcm-core
-  cdbitbake mdm-image
-}
-
 buildperf9607() {
   export MACHINE=mdm9607-perf
   cdbitbake mdm-perf-image
@@ -107,7 +101,6 @@ build-9607-hf-perf-image() {
 buildboth9607() {
   build9607
   buildperf9607
-  buildpsm9607
   build-9607-hf-image
   build-9607-hf-perf-image
 }
