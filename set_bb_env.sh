@@ -133,6 +133,8 @@ build2kperf9640() {
 }
 
 buildboth9640() {
+  export PATH=/sbin:$PATH
+  echo "exported PATH : $PATH"
   build9640
   buildperf9640
   build2k9640
